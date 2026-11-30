@@ -45,6 +45,7 @@ Built on [LazyVim](https://lazyvim.org). Customizations live in `nvim/lua/plugin
 - **Terminal**: floating, rounded border
 - **Explorer**: right-side panel
 - **vim-tmux-navigator**: seamless pane navigation between nvim and tmux
+- **Markdown checkboxes**: `<Space>cx` toggles `[ ]` / `[x]` on list items (`nvim/lua/config/autocmds.lua`)
 
 ## tmux
 
