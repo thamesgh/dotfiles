@@ -3,6 +3,7 @@
 set -e
 
 DOTFILES="$(cd "$(dirname "$0")" && pwd)"
+OS="$(uname -s)"
 
 # Copy a file, replacing any existing file or symlink (e.g. one created by install.sh).
 copy_file() {
@@ -23,7 +24,11 @@ for section in config plugins; do
 
   for source in "$DOTFILES/nvim/lua/$section"/*.lua; do
     [ -e "$source" ] || continue
-    copy_file "$source" "$NVIM_CONFIG/lua/$section/$(basename "$source")"
+    name="$(basename "$source")"
+    if [ "$name" = "macos.lua" ] && [ "$OS" != "Darwin" ]; then
+      continue
+    fi
+    copy_file "$source" "$NVIM_CONFIG/lua/$section/$name"
   done
 done
 

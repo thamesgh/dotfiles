@@ -3,6 +3,7 @@
 set -e
 
 DOTFILES="$(cd "$(dirname "$0")" && pwd)"
+OS="$(uname -s)"
 
 echo "Linking nvim config and plugin files..."
 NVIM_CONFIG="$HOME/.config/nvim"
@@ -32,7 +33,11 @@ for section in config plugins; do
 
   for source in "$DOTFILES/nvim/lua/$section"/*.lua; do
     [ -e "$source" ] || continue
-    ln -sfn "$source" "$NVIM_CONFIG/lua/$section/$(basename "$source")"
+    name="$(basename "$source")"
+    if [ "$name" = "macos.lua" ] && [ "$OS" != "Darwin" ]; then
+      continue
+    fi
+    ln -sfn "$source" "$NVIM_CONFIG/lua/$section/$name"
   done
 done
 
