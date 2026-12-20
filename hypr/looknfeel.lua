@@ -50,12 +50,17 @@
 -- })
 
 hl.config({
-  decoration = {
-    rounding = 6,
-  },
+	decoration = {
+		rounding = 6,
+	},
 })
 
 -- Opt another application in to Omarchy's standard transparency.
 -- Find its class with: hyprctl clients
 -- o.transparent_window("my-app")
 -- o.transparent_window("my-app", "0.9 0.85") -- Custom active/inactive opacity.
+
+-- Make the btop activity window larger than the default 875x600 float.
+-- Opt out of Omarchy's floating-window tag so its 875x600 size rule doesn't override this.
+o.window("org.omarchy.btop", { tag = "-floating-window" })
+o.window("org.omarchy.btop", { float = true, center = true, size = { 1200, 850 } })
