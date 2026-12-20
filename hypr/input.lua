@@ -44,20 +44,25 @@
 --   },
 -- }
 
-hl.config {
-  input = {
-    kb_options = "ctrl:nocaps",
-    sensitivity = -0.45,
-    accel_profile = "adaptive",
-    touchpad = {
-      natural_scroll = true
-    }
-  }
-}
+hl.config({
+	input = {
+		kb_options = "ctrl:nocaps",
+		sensitivity = -0.45,
+		accel_profile = "adaptive",
+		touchpad = {
+			natural_scroll = true,
+		},
+	},
+})
 
 hl.device({
-  name = "pixa3854:00-093a:0274-touchpad",
-  sensitivity = 0.0,
+	name = "pixa3854:00-093a:0274-touchpad",
+	sensitivity = 0.0,
+})
+
+hl.device({
+	name = "thames-sookpranee's-mouse",
+	sensitivity = -0.8,
 })
 
 -- App-specific touchpad scroll speeds.
