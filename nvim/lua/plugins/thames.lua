@@ -58,4 +58,26 @@ return {
 			format_on_save = { timeout_ms = 500, lsp_fallback = true },
 		},
 	},
+	{
+		"nvim-treesitter/nvim-treesitter",
+		init = function()
+			vim.api.nvim_create_autocmd("User", {
+				pattern = "TSUpdate",
+				callback = function()
+					require("nvim-treesitter.parsers").blood = {
+						install_info = { url = "https://github.com/anomalyco/tree-sitter-blood" },
+					}
+				end,
+			})
+		end,
+		opts = { ensure_installed = { "blood" } },
+	},
+	{
+		"anomalyco/blood",
+		lazy = false,
+		config = function(plugin)
+			vim.opt.rtp:append(plugin.dir .. "/editors/nvim")
+			vim.cmd("runtime! ftdetect/blood.lua")
+		end,
+	},
 }
