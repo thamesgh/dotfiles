@@ -42,6 +42,15 @@ for source in "$DOTFILES/rex"/*; do
   copy_file "$source" "$HOME/.config/rex/$(basename "$source")"
 done
 
+echo "Copying agent skills..."
+mkdir -p "$HOME/.agents/skills"
+for source in "$DOTFILES/agents/skills"/*; do
+  [ -e "$source" ] || continue
+  name="$(basename "$source")"
+  rm -rf "$HOME/.agents/skills/$name"
+  cp -R "$source" "$HOME/.agents/skills/$name"
+done
+
 echo "Installing TPM (tmux plugin manager)..."
 if [ ! -d "$HOME/.tmux/plugins/tpm" ]; then
   git clone https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"

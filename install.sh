@@ -70,6 +70,20 @@ for source in "$DOTFILES/rex"/*; do
   ln -sfn "$source" "$HOME/.config/rex/$(basename "$source")"
 done
 
+echo "Linking agent skills..."
+mkdir -p "$HOME/.agents/skills"
+for source in "$DOTFILES/agents/skills"/*; do
+  [ -e "$source" ] || continue
+  name="$(basename "$source")"
+  target="$HOME/.agents/skills/$name"
+  if [ -e "$target" ] && [ ! -L "$target" ]; then
+    backup="$target.bak.$(date +%Y%m%d%H%M%S)"
+    echo "Backing up $target to $backup"
+    mv "$target" "$backup"
+  fi
+  ln -sfn "$source" "$target"
+done
+
 echo "Installing TPM (tmux plugin manager)..."
 if [ ! -d "$HOME/.tmux/plugins/tpm" ]; then
   git clone https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
